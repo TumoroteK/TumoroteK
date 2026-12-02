@@ -110,6 +110,7 @@
 											<div width="18px" height="18px" visible="@{echanCede.tKObjTraitementNC}" sclass="nonConformeTraitement" tooltiptext="@{echanCede.tKObjTraitementNcfs}" />
 											<div width="18px" height="18px" visible="@{echanCede.tKObjCessionC}" sclass="conformeCession" tooltiptext="${c:l('tooltip.conforme.cession')}" />
 											<div width="18px" height="18px" visible="@{echanCede.tKObjCessionNC}" sclass="nonConformeCession" tooltiptext="@{echanCede.tKObjCessionNcfs}" />
+											<div width="18px" height="18px" visible="@{echanCede.issuSoin}" class="fa fa-medkit fa-lg tumo-fa-rouge" tooltiptext="${c:l('Champ.Prelevement.IssuSoin')}" />
 										</hlayout>
 
 										<label id="codeEchantillonCede" value="@{echanCede.echantillonCode}" sclass="formLink"></label>
@@ -186,6 +187,7 @@
 											<div width="18px" height="18px" visible="@{deriveCede.tKObjTraitementNC}" sclass="nonConformeTraitement" tooltiptext="@{deriveCede.tKObjTraitementNcfs}" />
 											<div width="18px" height="18px" visible="@{deriveCede.tKObjCessionC}" sclass="conformeCession" tooltiptext="${c:l('tooltip.conforme.cession')}" />
 											<div width="18px" height="18px" visible="@{deriveCede.tKObjCessionNC}" sclass="nonConformeCession" tooltiptext="@{deriveCede.tKObjCessionNcfs}" />
+											<div width="18px" height="18px" visible="@{deriveCede.issuSoin}" class="fa fa-medkit fa-lg tumo-fa-rouge" tooltiptext="${c:l('Champ.Prelevement.IssuSoin')}" />
 										</hlayout>
 
 										<label id="codeProdDeriveCede" value="@{deriveCede.prodDeriveCode}" sclass="formLink" />

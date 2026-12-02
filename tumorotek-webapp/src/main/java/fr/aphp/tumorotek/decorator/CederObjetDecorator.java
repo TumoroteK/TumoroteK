@@ -797,4 +797,12 @@ public class CederObjetDecorator
       }
       return res;
    }
+   
+   //TK-909 :
+   public Boolean getIssuSoin() {
+      if(parent != null && parent.getIssuSoin() != null) {
+         return parent.getIssuSoin();
+      }
+      return false; 
+   }
 }

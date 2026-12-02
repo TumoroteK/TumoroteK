@@ -75,6 +75,10 @@ public class FicheEchantillonStaticGatsbi extends FicheEchantillonStatic
 
       // affichage conditionnel infos prelevement
       GatsbiController.initWireAndDisplayForIds(this, 2, "natureDiv");
+      //TK-909
+      GatsbiController.initWireAndDisplayForIds(this, 2, "issuSoinDiv");
+      //TK-520
+      GatsbiController.initWireAndDisplayForIds(this, 2, "protocolesDiv");
    }
 
    /**

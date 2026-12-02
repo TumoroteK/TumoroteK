@@ -48,7 +48,7 @@
 					/>
 					<label id="nipMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -62,7 +62,7 @@
 					/>
 					<label id="nomMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -76,7 +76,7 @@
 					/>
 					<label id="nomNaissanceMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>						
 				
@@ -90,7 +90,7 @@
 					/>
 					<label id="prenomMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -104,7 +104,7 @@
 					/>
 					<label id="sexeMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 
@@ -118,7 +118,7 @@
 					/>
 					<label id="dateNaissanceMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -132,7 +132,7 @@
 					/>
 					<label id="paysNaissanceMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -146,7 +146,7 @@
 					/>
 					<label id="villeNaissanceMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -160,7 +160,7 @@
 					/>
 					<label id="etatMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>
 				
@@ -174,7 +174,7 @@
 					/>
 					<label id="dateEtatMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>																																				
 
@@ -188,7 +188,7 @@
 					/>
 					<label id="dateDecesMultiLabel"
 						value="${c:l('general.edit.modification.multiple')}" 
-						sclass="formLink" />
+						sclass="formLink" style="white-space: nowrap;" />
 					</div>
 				</div>	
 			</div>

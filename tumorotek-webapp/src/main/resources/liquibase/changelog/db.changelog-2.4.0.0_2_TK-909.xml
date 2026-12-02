@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+				   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+    
+    <changeSet id="2.4.0.0-TK-909-01" author="CH" context="*">
+        <preConditions onFail="MARK_RAN">
+        	<not>
+        		<columnExists tableName="PRELEVEMENT" columnName="ISSU_SOIN" />
+        	</not>
+        </preConditions>
+        <comment>Ajout de la notion "issu du soin"</comment>
+        <addColumn tableName="PRELEVEMENT">
+            <column name="ISSU_SOIN" type="TINYINT(1)" />
+        </addColumn>        
+    </changeSet>
+
+    <changeSet id="2.4.0.0-TK-909-02" author="CH" context="*"> 
+    		<preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(1) FROM CHAMP_ENTITE
+                WHERE NOM = 'IssuSoin' and ENTITE_ID=2
+            </sqlCheck>
+        </preConditions>
+        <comment>Ajout du champ entite Issu du soin pour un prélèvement</comment>
+        <!-- passage par un script SQL car il faut mettre à jour l'ordre de certains champs pour bien positionner ce nouveau champ côté Gatsbi-->
+        <sqlFile encoding="utf8" path="../sql/mysql/tumorotek/TK-909-02-ajoutIssuSoin.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="2.4.0.0-TK-909-03" author="CH" context="*"> 
+    	<preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(1) FROM GATSBI_CONTEXTE_CHAMP_ENTITE WHERE CHAMP_ENTITE_ID = 277;
+            </sqlCheck>
+        </preConditions>
+        <comment>Ajout du champ entite IssuSoin dans les contextes existants</comment>
+        <sqlFile encoding="utf8" path="../sql/mysql/tumorotek/TK-909-03-impactsGatsbi.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+	<changeSet id="2.4.0.0-TK-909-04" author="CH" context="*">
+    	<preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(1) FROM CHAMP_ENTITE_BLOC WHERE CHAMP_ENTITE_ID = 277</sqlCheck>
+        </preConditions>
+        <comment>Ajout de l'information issu du soin sur la fiche prélèvement, la fiche échantillon et la fiche dérivé</comment>
+        <!-- Fiche prélèvement : Ajout du champ issu du soin au bloc Informations principales -->
+        <insert tableName="CHAMP_ENTITE_BLOC">
+            <column name="CHAMP_ENTITE_ID" value="277"/>
+            <column name="BLOC_IMPRESSION_ID" value="1"/>
+            <column name="ORDRE" value="4" />
+        </insert>
+        <!-- Fiche échantillon : Ajout du champ issu du soin au niveau des informations prélèvement -->
+        <insert tableName="CHAMP_ENTITE_BLOC">
+            <column name="CHAMP_ENTITE_ID" value="277"/>
+            <column name="BLOC_IMPRESSION_ID" value="17"/>
+            <column name="ORDRE" value="3" />
+        </insert>
+        <!-- Fiche dérivé : Ajout du champ issu du soin au niveau du parent -->
+        <insert tableName="CHAMP_ENTITE_BLOC">
+            <column name="CHAMP_ENTITE_ID" value="277"/>
+            <column name="BLOC_IMPRESSION_ID" value="8"/>
+            <column name="ORDRE" value="16" />
+        </insert>
+    </changeSet>
+
+
+
+
+
+    <changeSet id="2.4.0.0-TK-909-10" author="CH" context="*">
+		<comment>Chargement des procédures d'export qui ont été mises à jour</comment>
+		<sqlFile encoding="utf8" path="../sql/mysql/tumorotek/export_mysql.sql" endDelimiter="&amp;&amp;" relativeToChangelogFile="true" stripComments="true"/>
+		<!-- appel de export_gatsbi mis en commentaire dans db.changelog-2.3.1_4_TK-533.xml -->
+		<sqlFile encoding="utf8" path="../sql/mysql/tumorotek/export_gatsbi.sql" endDelimiter="&amp;&amp;" relativeToChangelogFile="true" stripComments="true"/>
+	</changeSet>
+</databaseChangeLog>

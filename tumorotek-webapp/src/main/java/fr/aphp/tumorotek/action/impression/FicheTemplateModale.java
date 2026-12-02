@@ -1021,14 +1021,16 @@ public class FicheTemplateModale extends AbstractImpressionController
       final CoupleValeur cp1 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Code"), prelevement.getCode());
       final CoupleValeur cp2 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.NumeroLabo"), prelevement.getNumeroLabo());
       final CoupleValeur cp3 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Nature"), (prelevement.getNature()!=null) ? prelevement.getNature().getNom() : "");
+      //TK-909 :
+      final CoupleValeur cp4 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.IssuSoin"), ObjectTypesFormatters.booleanLitteralFormatter(prelevement.getIssuSoin()));
       //TK-520 :
-      final CoupleValeur cp4 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Protocoles"),
-            prelevement.getProtocoles() != null ? prelevement.getProtocoles().stream().map(Protocole::getNom).collect(Collectors.joining(",")) : "");
-
+      final CoupleValeur cp5 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Protocoles"), PrelevementUtils.sortAndConcatenateProtocoles(prelevement.getProtocoles()));
+      //
       final LigneParagraphe li1 = new LigneParagraphe("li1", new CoupleValeur[] {cp1, cp2});
       final LigneParagraphe li1Bis = new LigneParagraphe("li1Bis", new CoupleValeur[] {cp3, cp4});
+      final LigneDeuxColonnesParagraphe li1Ter = new LigneDeuxColonnesParagraphe(cp5);
       final Paragraphe par1 =
-         new Paragraphe(Labels.getLabel("bloc.prelevement.principal"), new LigneParagraphe[] {li1, li1Bis}, null, null, null);
+         new Paragraphe(Labels.getLabel("bloc.prelevement.principal"), new Object[] {li1, li1Bis, li1Ter}, null, null, null);
       ManagerLocator.getXmlUtils().addParagraphe(pageXML, par1);
    }
 
@@ -1487,14 +1489,19 @@ public class FicheTemplateModale extends AbstractImpressionController
          final List<CoupleValeur> vals = new ArrayList<>();
          vals.add(cp3);
 
-         final CoupleValeur cp4 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Protocoles"),
-            prlvt.getProtocoles() != null ? prlvt.getProtocoles().stream().map(Protocole::getNom).collect(Collectors.joining(",")) : "");
+         //TK-909 :
+         final CoupleValeur cp4 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.IssuSoin"),ObjectTypesFormatters.booleanLitteralFormatter(prlvt.getIssuSoin()));
          vals.add(cp4);
-
+         
          final LigneParagraphe li2 = new LigneParagraphe("li2", vals.toArray(new CoupleValeur[] {}));
+         
+         //TK-520 :
+         final CoupleValeur cp5 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Protocoles"), PrelevementUtils.sortAndConcatenateProtocoles(prlvt.getProtocoles()));
+         final LigneDeuxColonnesParagraphe li2Bis = new LigneDeuxColonnesParagraphe(cp5);
+         //         
 
          par1 = new Paragraphe(Labels.getLabel("bloc.echantillon" + ".informations.prelevement"),
-            new LigneParagraphe[] {li1, li2}, null, null, null);
+            new Object[] {li1, li2, li2Bis}, null, null, null);
 
       }else{
          par1 = new Paragraphe(Labels.getLabel("bloc.echantillon" + ".informations.prelevement"), null, null,
@@ -1809,7 +1816,8 @@ public class FicheTemplateModale extends AbstractImpressionController
                sb.append("-");
             }
             final CoupleValeur cp5 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.Quantite"), sb.toString());
-            li3 = new LigneParagraphe("", new CoupleValeur[] {cp5, cpVide});
+            final CoupleValeur cp6 = new CoupleValeur(Labels.getLabel("Champ.Prelevement.IssuSoin"), ObjectTypesFormatters.booleanLitteralFormatter(parentPrlvt.getIssuSoin()));
+            li3 = new LigneParagraphe("", new CoupleValeur[] {cp5, cp6});
 
          }else if(typeParent.equals("Echantillon")){
             // si le parent est un échantillon
@@ -2556,8 +2564,10 @@ public class FicheTemplateModale extends AbstractImpressionController
                val.append(deco.getNomPatient() != null ? deco.getNomPatient() : "");
             }else if(champs.get(j).getNom().equals("Sorties")){
                val.append(deco.getNbSorties());
+            }else if(champs.get(j).getNom().equals("IssuSoin")){
+               val.append(ObjectTypesFormatters.booleanLitteralFormatter(deco.getIssuSoin()));
             }
-
+               
             valeurs[j] = val.toString();
          }
          final LigneListe ligne = new LigneListe(valeurs);

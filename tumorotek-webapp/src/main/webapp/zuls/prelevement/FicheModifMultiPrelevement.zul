@@ -75,6 +75,32 @@
 								sclass="formLink" />
 						</div>
 					</row>
+					<row>
+						<!-- issu du soin -->
+						<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="formLabel" />
+						<div>					
+							<label id="issuSoinLabelChanged" 
+								sclass="formValue"
+								style="font-style:italic" />
+							<label id="issuSoinMultiLabel"
+								value="${c:l('general.edit.modification.multiple')}" 
+								sclass="formLink" />
+						</div>					
+					</row>
+
+					<!-- Protocoles -->
+					<row>
+						<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="formLabel" />
+						<div>					
+							<label id="protocolesLabelChanged" 
+								sclass="formValue"
+								style="font-style:italic"
+							/>
+							<label id="protocolesMultiLabel"
+								value="${c:l('general.edit.modification.multiple')}" 
+								sclass="formLink" />
+						</div>
+					</row>						
 					<row>	
 					<!-- Date prelevement-->
 						<label value="${c:l('Champ.Prelevement.DatePrelevement')}" sclass="formLabel" />
@@ -148,20 +174,6 @@
 								style="font-style:italic"
 							/>
 							<label id="preleveurMultiLabel"
-								value="${c:l('general.edit.modification.multiple')}" 
-								sclass="formLink" />
-						</div>
-					</row>
-
-					<!-- Protocoles -->
-					<row>
-						<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="formLabel" />
-						<div>					
-							<label id="protocolesLabelChanged" 
-								sclass="formValue"
-								style="font-style:italic"
-							/>
-							<label id="protocolesMultiLabel"
 								value="${c:l('general.edit.modification.multiple')}" 
 								sclass="formLink" />
 						</div>

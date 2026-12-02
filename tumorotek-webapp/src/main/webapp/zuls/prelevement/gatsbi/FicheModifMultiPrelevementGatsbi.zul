@@ -60,7 +60,7 @@
 								/>
 								<label id="numeroLaboMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>	
 						</div>
 						<div class="item item-wide" id="natureDiv"><!-- Nature -->	
@@ -74,10 +74,21 @@
 								/>
 								<label id="natureMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
-						
+						<div class="item item-wide" id="issuSoinDiv"><!-- Issu du soin -->	
+							<custom-attributes champId="277" />
+							<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="chpLabel formLabel" />
+							<div class="row-container changedValue">				
+								<label id="issuSoinLabelChanged" 
+									sclass="modifmultiValue formValue"
+									visible="false" />
+								<label id="issuSoinMultiLabel"
+									value="${c:l('general.edit.modification.multiple')}" 
+									sclass="formLink" style="white-space: nowrap;" />
+							</div>
+						</div>
 						<div class="item item-wide" id="protocolesDiv"><!-- Protocoles -->	
 							<custom-attributes champId="274" listmodel="protocoles" />
 							<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="chpLabel formLabel" />
@@ -87,13 +98,9 @@
 									visible="false" />
 								<label id="protocolesMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									 sclass="formLink" style="white-space: nowrap;" />
 							</div>
-						</div>
-						
-						
-						
-						
+						</div>						
 						
 						<div class="item item-wide" id="datePrelDiv"><!-- date du prélèvement -->
 							<custom-attributes champId="30" />
@@ -105,7 +112,7 @@
 								/>
 								<label id="datePrelevementMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="typeDiv"><!-- Mode du prélèvement -->
@@ -118,7 +125,7 @@
 								/>
 								<label id="prelevementTypeMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="sterileDiv"><!-- Sterile -->
@@ -131,7 +138,7 @@
 								/>
 								<label id="sterileMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="risquesDiv"><!-- Risques -->	
@@ -143,7 +150,7 @@
 									visible="false" />
 								<label id="risqueMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="servicePreleveurDiv"><!-- Service -->
@@ -156,7 +163,7 @@
 								/>
 								<label id="serviceMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="preleveurDiv"><!-- Preleveur -->
@@ -169,7 +176,7 @@
 								/>
 								<label id="preleveurMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 					</div>
@@ -193,7 +200,7 @@
 								/>
 								<label id="conditTypeMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="conditNbrDiv"><!-- Nombre de condit -->
@@ -206,7 +213,7 @@
 								/>
 								<label id="conditNbMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="conditMilieuDiv"><!-- Milieu de Condit -->
@@ -219,7 +226,7 @@
 								/>
 								<label id="conditMilieuMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 					</div>
@@ -243,7 +250,7 @@
 								/>
 								<label id="consentTypeMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="consentDateDiv"><!-- Date de consentement -->
@@ -256,7 +263,7 @@
 								/>
 								<label id="consentDateMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 					</div>
@@ -280,7 +287,7 @@
 								/>
 								<label id="complDiagMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>	
 						</div>
 					</div>
@@ -304,7 +311,7 @@
 								/>
 								<label id="dateDepartMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="transporteurDiv"><!-- Transporteur -->
@@ -317,7 +324,7 @@
 								/>
 								<label id="transporteurMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="tempTranspDiv"><!-- Température de transport -->
@@ -330,7 +337,7 @@
 								/>
 								<label id="transportTempMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 					</div>
@@ -355,7 +362,7 @@
 								/>
 								<label id="dateArriveeMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="operateurDiv"><!-- Operateur -->
@@ -368,7 +375,7 @@
 								/>
 								<label id="operateurMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="quantiteDiv"><!-- Quantite -->
@@ -381,7 +388,7 @@
 								/>
 								<label id="quantiteMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" />
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 						<div class="item item-wide" id="conformeArriveeDiv"><!-- Conforme à l'arrivée -->
@@ -394,8 +401,7 @@
 								/>
 								<label id="nonConformeMultiLabel"
 									value="${c:l('general.edit.modification.multiple')}" 
-									sclass="formLink" 
-									/>
+									sclass="formLink" style="white-space: nowrap;" />
 							</div>
 						</div>
 					</div>

@@ -162,6 +162,11 @@ public class FichePrelevementEdit extends AbstractFicheEditController
    protected ResumePatient resumePatient;
 
    protected Textbox ndaBox;
+   
+   //TK-909
+   protected Checkbox issuSoinBoxOui;
+   protected Checkbox issuSoinBoxNon;
+   //
 
    // gatsbi overrides
    // protected Group groupPatient;
@@ -502,6 +507,13 @@ public class FichePrelevementEdit extends AbstractFicheEditController
       }
       
       selectProtocoles(listSelectedProtocole);
+      
+      //TK-909 init check box "issu du soin" pour les indicateurs PIRAMIG
+      if(getObject().getIssuSoin() != null){
+         boolean issuSoin = getObject().getIssuSoin();
+         issuSoinBoxOui.setChecked(issuSoin);
+         issuSoinBoxNon.setChecked(!issuSoin);
+      }
    }
    
    //TK-748
@@ -1032,6 +1044,17 @@ public class FichePrelevementEdit extends AbstractFicheEditController
 
          getObject().getProtocoles().clear();
          getObject().getProtocoles().addAll(findSelectedProtocoles());
+         
+         //TK-909 gestion de "issu du soin"
+         if(issuSoinBoxOui.isChecked()){
+            getObject().setIssuSoin(true);
+         }else if(issuSoinBoxNon.isChecked()){
+            getObject().setIssuSoin(false);
+         }else{
+            getObject().setIssuSoin(null);
+         }
+         //
+         
          
          // Update de l'objet
          // /!\ de maladie on va chercher à récupérer les maladies du patient associé => cas qui doit pas dans le catch de LazyInitializationException 
@@ -2145,5 +2168,17 @@ public class FichePrelevementEdit extends AbstractFicheEditController
       getObjectTabController().setMajDelaiCongelDTO(null);
    }
 
+   //TK-909
+   public void onCheck$issuSoinBoxOui(){
+      if(issuSoinBoxOui.isChecked()){
+         issuSoinBoxNon.setChecked(false);
+      }
+   }
+   public void onCheck$issuSoinBoxNon(){
+      if(issuSoinBoxNon.isChecked()){
+         issuSoinBoxOui.setChecked(false);
+      }
+   }
+   //
 }
 

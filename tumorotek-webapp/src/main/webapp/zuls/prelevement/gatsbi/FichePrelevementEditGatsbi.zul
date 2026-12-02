@@ -84,7 +84,20 @@
 								</listitem>
 							</listbox>
 						</div>
-						<div class="item item-mid" id="protocolesDiv"><!-- Protocoles -->	
+						<div class="item item-mid" id="issuSoinDiv"><!-- TK-909 Issu du soin -->	
+							<custom-attributes champId="277" />
+							<div class="row-container chpLabel">
+								<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="formLabel" />
+								<label value="*" sclass="requiredMark" />
+							</div>
+							<div class="row-container">
+								<checkbox id="issuSoinBoxOui"/>
+								<label value="${c:l('general.checkbox.true')}" sclass="formLabel"/>
+								<checkbox id="issuSoinBoxNon"/>
+								<label value="${c:l('general.checkbox.false')}" sclass="formLabel"/>
+							</div>
+						</div>
+						<div class="item item-wide" id="protocolesDiv"><!-- Protocoles -->	
 							<custom-attributes champId="274" listmodel="protocoles" />
 							<div class="row-container chpLabel">
 								<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="formLabel" />

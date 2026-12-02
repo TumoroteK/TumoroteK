@@ -524,6 +524,7 @@ CREATE PROCEDURE `create_tmp_prelevement_table`()
       NUMERO_LABO          varchar(50),
       NATURE               varchar(200),
       PROTOCOLES           varchar(200), -- new TK-520
+      ISSU_SOIN			   boolean, -- new TK-909
       DATE_PRELEVEMENT     datetime,
       PRELEVEMENT_TYPE     varchar(200),
       STERILE              boolean,
@@ -587,6 +588,7 @@ CREATE PROCEDURE `fill_tmp_table_prel`(IN id INTEGER)
                                         NUMERO_LABO,
                                         NATURE,
                                         PROTOCOLES, -- new TK-520
+                                        ISSU_SOIN, -- new TK-909
                                         DATE_PRELEVEMENT,
                                         PRELEVEMENT_TYPE,
                                         STERILE,
@@ -640,6 +642,7 @@ CREATE PROCEDURE `fill_tmp_table_prel`(IN id INTEGER)
             	JOIN PRELEVEMENT_PROTOCOLE pp ON pp.PRELEVEMENT_ID = prlt.PRELEVEMENT_ID
            		JOIN PROTOCOLE pt ON pt.PROTOCOLE_ID = pp.PROTOCOLE_ID
             WHERE prlt.PRELEVEMENT_ID = id), 200)														as 'protocoles', -- new TK-520
+           p.issu_soin, -- new TK-909
            p.date_prelevement,
            pt.type,
            p.sterile,

@@ -71,10 +71,19 @@
 								value="@{fwinPrelevementStatic$composer.object.nature.nature}"
 								sclass="formValue" />
 						</div>
-						<div class="item item-mid" id="protocolesDiv"><!-- Protocoles -->	
+						<div class="item item-mid"  id="issuSoinDiv"><!-- TK-909 Issu du soin -->
+							<custom-attributes champId="277" />
+							<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="chpLabel formLabel"/>
+							<label id="issuSoinLabelPrlvt" 
+								value="@{fwinPrelevementStatic$composer.issuSoinFormated}"
+								sclass="formValue" />
+						</div>
+						<div class="item item-wide" id="protocolesDiv"><!-- Protocoles -->	
 							<custom-attributes champId="274" />
-							<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="chpLabel formLabel"/>	
-							<vbox id="protocolesBox" />
+							<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="chpLabel formLabel" />
+							<label id="protocolesLabelPrlvt" 
+								value="@{fwinPrelevementStatic$composer.protocolesFormated}"
+								sclass="formValue" style="white-space: nowrap;"/>
 						</div>
 					</div>
 				</div>

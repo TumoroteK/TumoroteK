@@ -193,10 +193,18 @@ public class BlocImpressionDecorator
          champEntites = new ArrayList<>();
          final List<ChampEntiteBloc> cebs = ManagerLocator.getChampEntiteBlocManager().findByBlocManager(blocImpression);
          for(int i = 0; i < cebs.size(); i++){
-            //TK-463 : la règle de gestion concernant le Nom du patient qu'il ne faut jamais précocher dans le cas de la cession ... 
+            //TK-463 : règle de gestion concernant le Nom du patient qu'il ne faut jamais précocher dans le cas de la cession ... 
             //code "moche" mais il faudrait revoir tout le code de la fonctionnalité (cf commentaire en début de classe)
             if ((blocImpression.getNom().equals("bloc.cession.echantillons") ||
                blocImpression.getNom().equals("bloc.cession.prodDerives")) && cebs.get(i).getChampEntite().getNom().equals("Nom")) {
+               //on n'ajoute pas => on ne fait rien
+            }
+            //TK-909 : Par défaut, on cache la colonne "nb Sorties" pour faire de la place pour ajouter une colonne "issu du soin", 
+            //"nb sorties" pourrait même peut-être être complètement supprimée à terme car la valeur ne semble pas pertinente (compte le nombre d'évènements de stockage !). 
+            //Et à vérifier dans ce cas, si la ligne contenant Sorties dans CHAMP_ENTITE a toujours une utilité !!
+            //NB : même si le code est semblable au bloc précédent, réécriture volontaire pour bien séparer les 2 besoins :
+            else if ((blocImpression.getNom().equals("bloc.cession.echantillons") ||
+               blocImpression.getNom().equals("bloc.cession.prodDerives")) && cebs.get(i).getChampEntite().getNom().equals("Sorties")) {
                //on n'ajoute pas => on ne fait rien
             }
             else {
