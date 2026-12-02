@@ -171,6 +171,9 @@ public class FicheEchantillonStatic extends AbstractFicheStaticController
    protected HtmlBasedComponent row2PrlvtEchan;
 
    protected HtmlBasedComponent row3PrlvtEchan;
+   
+   //TK-909
+   protected HtmlBasedComponent row4PrlvtEchan;
 
    protected Label codePrlvtLabel;
 
@@ -373,15 +376,40 @@ public class FicheEchantillonStatic extends AbstractFicheStaticController
          }else{
             patientLabel.setSclass("formValue");
          }
-         row2PrlvtEchan.setVisible(true);
-         row3PrlvtEchan.setVisible(true);
-         row1PrlvtEchan.setVisible(false);
-         prlvtInconnuEchan.setVisible(false);
+
+         // TK-909 : row3PrlvtEchan et row4PrlvtEchan n'existent pas dans l'écran Gatsbi, donc test non null indispensable 
+         // avant de faire le setVisible. Par sécurité, on fait le test sur tous !
+         if(row2PrlvtEchan != null) {
+            row2PrlvtEchan.setVisible(true);           
+         }
+         if(row3PrlvtEchan != null) {
+            row3PrlvtEchan.setVisible(true);
+         }
+         if(row4PrlvtEchan != null) {
+            row4PrlvtEchan.setVisible(true); 
+         }
+         if(row1PrlvtEchan != null) {
+            row1PrlvtEchan.setVisible(false);
+         }
+         if(prlvtInconnuEchan != null) {
+            prlvtInconnuEchan.setVisible(false);
+         }
       }else{
-         row1PrlvtEchan.setVisible(true);
-         row2PrlvtEchan.setVisible(false);
-         row3PrlvtEchan.setVisible(false);
-         prlvtInconnuEchan.setVisible(true);
+         if(row1PrlvtEchan != null) {
+            row1PrlvtEchan.setVisible(true);
+         }
+         if(row2PrlvtEchan != null) {
+            row2PrlvtEchan.setVisible(false);
+         }
+         if(row3PrlvtEchan != null) {
+            row3PrlvtEchan.setVisible(false);
+         }
+         if(row4PrlvtEchan != null) {
+            row4PrlvtEchan.setVisible(false);
+         }
+         if(prlvtInconnuEchan != null) {
+            prlvtInconnuEchan.setVisible(true);
+         }
       }
 
       if(isAnonyme()){
@@ -2233,7 +2261,15 @@ public class FicheEchantillonStatic extends AbstractFicheStaticController
    
    //TK-520
    public String getProtocolesFormated() {
-      return (prelevement != null && prelevement.getProtocoles() != null) ? 
-         prelevement.getProtocoles().stream().map(Protocole::getNom).collect(Collectors.joining(",")) : "";
+      return (prelevement != null) ? 
+         PrelevementUtils.sortAndConcatenateProtocoles(prelevement.getProtocoles()) : "";
+   }
+
+   //TK-909
+   public String getIssuSoinFormated(){
+      if(this.prelevement != null) {
+         return ObjectTypesFormatters.booleanLitteralFormatter(this.prelevement.getIssuSoin());
+      }
+      return null;
    }
 }

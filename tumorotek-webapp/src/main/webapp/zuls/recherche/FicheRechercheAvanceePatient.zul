@@ -451,6 +451,22 @@
 											attribut="ConsentTypeId" entite="Prelevement" />
 									</listbox>
 								</row>
+								
+								<row spans="1,3">								
+									<!-- TK-909 : issu du soin -->
+									<label
+										value="${c:l('Champ.Prelevement.IssuSoin')}"
+										sclass="formLabel" />
+									<listbox
+										id="issuSoinPrelevementBoolBox" mold="select" rows="1">
+										<listitem label="" />
+										<listitem value="true" label="${c:l('general.checkbox.true')}" />
+										<listitem value="false" label="${c:l('general.checkbox.false')}" />	
+										<listitem value="EMPTY" label="${c:l('general.empty')}" />
+										<custom-attributes attribut="IssuSoin" entite="Prelevement" />
+									</listbox>
+								</row>	
+								
 								<!-- Etablissement -->
 								<row spans="1,3">
 									<label

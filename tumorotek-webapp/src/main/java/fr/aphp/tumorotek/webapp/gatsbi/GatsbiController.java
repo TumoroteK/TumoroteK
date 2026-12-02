@@ -167,7 +167,7 @@ public class GatsbiController
          put(ContexteType.MALADIE, new String[] {"codeDiv", "dateDiagnosticDiv", "visiteMedecinsDiv"});
          // prelevement
          put(ContexteType.PRELEVEMENT,
-            new String[] {"codeDiv", "codeLaboDiv", "natureDiv", "protocolesDiv",
+            new String[] {"codeDiv", "codeLaboDiv", "natureDiv", "protocolesDiv","issuSoinDiv",
                "ndaDiv", 
                "datePrelDiv", "typeDiv", "sterileDiv", "risquesDiv",
                "etabPreleveurDiv", "servicePreleveurDiv", "preleveurDiv", "conditTypeDiv", "conditNbrDiv", "conditMilieuDiv",

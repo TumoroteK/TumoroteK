@@ -1,5 +1,15 @@
 #### Notes
 
+##### Version 2.4.0.0 - Publiée le [A_RENSEIGNER]
+###### Nouveautés
+[A_RENSEIGNER]
+
+###### Corrections
+[A_RENSEIGNER]
+
+###### Module Gatsbi (version 1.1.0.0)
+
+
 ##### Version 2.3.1.9 - Publiée le 23/11/2026
 ###### Corrections
 - YouTrack [TK-910](https://tumorotek.myjetbrains.com/youtrack/issue/TK-910) : ${import} Amélioration de la gestion des quantités quand colonne quantité sans colonne quantité initiale

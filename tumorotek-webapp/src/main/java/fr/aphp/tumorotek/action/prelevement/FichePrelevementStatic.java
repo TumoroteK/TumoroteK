@@ -41,6 +41,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -75,6 +76,7 @@ import fr.aphp.tumorotek.action.echantillon.EchantillonRowRenderer;
 import fr.aphp.tumorotek.action.patient.ResumePatient;
 import fr.aphp.tumorotek.action.prodderive.ProdDeriveController;
 import fr.aphp.tumorotek.action.prodderive.ProdDeriveRowRenderer;
+import fr.aphp.tumorotek.action.utils.PrelevementUtils;
 import fr.aphp.tumorotek.decorator.LaboInterDecorator;
 import fr.aphp.tumorotek.decorator.ObjectTypesFormatters;
 import fr.aphp.tumorotek.manager.helper.ContexteHelper;
@@ -151,8 +153,6 @@ public class FichePrelevementStatic extends AbstractFicheStaticController
    private Image imgDossierInbox;
 
    private Menuitem importDossier;
-
-   protected Vbox protocolesBox;
    
    protected Vbox selectAllDerivesVbox;
 
@@ -294,7 +294,8 @@ public class FichePrelevementStatic extends AbstractFicheStaticController
       }
 
       drawRisquesFormatted();
-      drawProtocolesFormatted();
+      //NB TK-520 : pour gagner de la place en hauteur, les protolocoles sont concaténés et affichés sur une 
+      //seule ligne (contrairement aux risques)  -cf méthode getProtocolesFormated()
       
       // congelation
       if(prelevement.getCongArrivee() != null && prelevement.getCongArrivee()){
@@ -697,6 +698,11 @@ public class FichePrelevementStatic extends AbstractFicheStaticController
       }
       return null;
    }
+   
+   //TK-909
+   public String getIssuSoinFormated(){
+      return ObjectTypesFormatters.booleanLitteralFormatter(this.prelevement.getIssuSoin());
+   }
 
    private void drawRisquesFormatted(){
       Components.removeAllChildren(risquesBox);
@@ -729,24 +735,6 @@ public class FichePrelevementStatic extends AbstractFicheStaticController
       }
    }
 
-   /**
-    * Dessine les protocoles associés au prélèvement.
-    */
-   private void drawProtocolesFormatted(){
-      Components.removeAllChildren(protocolesBox);
-      if(getObject().getPrelevementId() != null){
-         final Iterator<Protocole> protosIt = getObject().getProtocoles().iterator();
-         Protocole pt;
-         Label lab;
-         while(protosIt.hasNext()){
-            pt = protosIt.next();
-            lab = new Label(pt.getNom());
-            lab.setSclass("formValue");
-            protocolesBox.appendChild(lab);
-         }
-      }
-   }
-   
    /*************************************************************************/
    /************************** GROUPS ***************************************/
    /*************************************************************************/
@@ -1478,5 +1466,10 @@ public class FichePrelevementStatic extends AbstractFicheStaticController
    public boolean displayEchansOrganeEtCodeLesionnel() {
       return EchantillonRowRenderer.displayEchansOrganeEtCodeLesionnel();
    }   
-   
+
+   //TK-520
+   public String getProtocolesFormated() {
+      return (prelevement != null) ? 
+         PrelevementUtils.sortAndConcatenateProtocoles(prelevement.getProtocoles()) : "";
+   }
 }

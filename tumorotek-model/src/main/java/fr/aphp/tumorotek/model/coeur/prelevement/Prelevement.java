@@ -268,6 +268,12 @@ public class Prelevement implements TKAnnotableObject, Serializable
    private Set<Echantillon> echantillons = new HashSet<>();
 
    private Set<Risque> risques = new HashSet<>();
+   
+   //TK-909
+   //permet d'indiquer si le prélèvement est issu du soin.
+   //Cette information est utilisée pour calculer l'indicateur PIRAMIG R2 lié aux requalifications
+   //(cession pour la recherche de matériel biologique issu du soin)
+   private Boolean issuSoin;
 
    public Prelevement(){}
 
@@ -666,6 +672,17 @@ public class Prelevement implements TKAnnotableObject, Serializable
       this.risques = risks;
    }
 
+   //TK-909
+   //cette méthode aurait dû s'appeler isIssuSoin() pour respecter la convention de nommage officielle
+   //mais utilisation du préfixe get par homogénéité dans les "classes entity" (cf getSterile() ...)
+   @Column(name = "ISSU_SOIN", nullable = true)
+   public Boolean getIssuSoin() {
+      return issuSoin;
+   }
+   public void setIssuSoin(final Boolean issuSoin){
+      this.issuSoin = issuSoin;
+   }
+   
    /**
     * 2 prélèvements sont considérés comme égaux s'ils ont le même
     * code et la même banque.
@@ -749,6 +766,8 @@ public class Prelevement implements TKAnnotableObject, Serializable
       clone.setEtatIncomplet(this.getEtatIncomplet());
       clone.setArchive(this.getArchive());
       clone.setRisques(getRisques());
+      //TK-909 :
+      clone.setIssuSoin(getIssuSoin());
 
       return clone;
    }

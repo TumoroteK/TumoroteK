@@ -223,7 +223,7 @@ public class FicheChampsImpression extends AbstractFicheController
       champs = new ArrayList<>();
 
       // on récupère les champs du bloc qui sont à imprimer (en création dépend du contexte et du mode d'utilisation, ceux du modèle)
-      // Ceux-ci ont été mis dans blocImpressionDecorator au niveau de FicheTemplate.java / FicheTemplaceModale.java méthode generateListeBlocs()
+      // Ceux-ci ont été mis dans blocImpressionDecorator au niveau de FicheTemplate.java / FicheTemplateModale.java méthode generateListeBlocs()
       // Puis Création d'un décorator qui par défaut à l'attribut imprimer à true :
       // Enfin stockage dans une liste des champ entités à imprimer pour le bloc en param. Sera utilisé ensuite dans le traitement 
       List<ChampEntite> listSelectedChampEntite = new ArrayList<ChampEntite>();
@@ -263,7 +263,7 @@ public class FicheChampsImpression extends AbstractFicheController
       // -------------- Gestion des champs imprimables - FIN
       
       // ajout des champs non sélectionnés mais sélectionnables :
-      // => céation des ChampImpressionDecorator manquants avec l'attribut imprimer forcer à false :
+      // => création des ChampImpressionDecorator manquants avec l'attribut imprimer forcer à false :
       for(int i = 0; i < listAllAvailableChampEntiteForBloc.size(); i++){
          if(!listSelectedChampEntite.contains(listAllAvailableChampEntiteForBloc.get(i))){
             final ChampImpressionDecorator deco = new ChampImpressionDecorator(listAllAvailableChampEntiteForBloc.get(i));

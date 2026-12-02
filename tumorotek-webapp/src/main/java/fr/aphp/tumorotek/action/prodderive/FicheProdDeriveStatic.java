@@ -1245,4 +1245,12 @@ public class FicheProdDeriveStatic extends AbstractFicheStaticController
          Clients.clearBusy();
       }
    }
+
+   //TK-909
+   public String getIssuSoinFormated(){
+      if(getParentPrlvt() != null) {
+         return ObjectTypesFormatters.booleanLitteralFormatter(getParentPrlvt().getIssuSoin());
+      }
+      return null;
+   }
 }

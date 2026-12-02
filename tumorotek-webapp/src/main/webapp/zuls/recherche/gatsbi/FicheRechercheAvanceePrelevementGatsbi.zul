@@ -152,6 +152,21 @@
 														attribut="ConsentTypeId" entite="Prelevement" />
 												</listbox>
 											</div>
+											<!-- TK-909 : issu du soin -->
+											<div class="item item-wide" id="issuSoinPrlvtDiv">
+												<custom-attributes champId="277" />
+												<label
+													value="${c:l('Champ.Prelevement.IssuSoin')}"
+													sclass="formLabel" />
+												<listbox
+													id="issuSoinPrelevementBoolBox" mold="select" rows="1">
+													<listitem label="" />
+													<listitem value="true" label="${c:l('general.checkbox.true')}" />
+													<listitem value="false" label="${c:l('general.checkbox.false')}" />	
+													<listitem value="EMPTY" label="${c:l('general.empty')}" />
+													<custom-attributes attribut="IssuSoin" entite="Prelevement" />
+												</listbox>	
+											</div>										
 											<div class="item item-wide" id="etabPreleveurDiv"><!-- établissement du prélèvement -->
 												<custom-attributes champId="29" /> <!-- l'affichage est dépendant de celui champ service préleveur -->
 												<label value="${c:l('prelevement.etablissement')}"

@@ -138,6 +138,8 @@ public class FicheRechercheAvancee extends AbstractFicheRechercheAvancee {
 	//TK-520 : faibilité du diagnostic
 	private Listbox diagBox;
 	private Listbox natutePrelevementBox;
+	  //TK-909
+   private Listbox issuSoinPrelevementBoolBox;
 	private CalendarBox datePrelevement1Box;
 	private CalendarBox datePrelevement2Box;
 	private Listbox operateursDatePrlvtBox;
@@ -200,8 +202,8 @@ public class FicheRechercheAvancee extends AbstractFicheRechercheAvancee {
 	//
 	private Listbox crAnapathFilebox;
 	// impact since 2.3
-	private Checkbox impactEchanTBox;
-	private Checkbox impactEchanFBox;
+	private Checkbox impactEchanTBox;//case à cocher Oui
+	private Checkbox impactEchanFBox;//case à cocher Non
 	
 	// Components dérivés
 	private Textbox codeProdDeriveBox;
@@ -221,8 +223,8 @@ public class FicheRechercheAvancee extends AbstractFicheRechercheAvancee {
 	private Decimalbox tempStockDeriveBox;
 	private Listbox operateursTempStockDeriveBox;
 	  // impact since 2.3
-   private Checkbox impactDeriveTBox;
-   private Checkbox impactDeriveFBox;
+   private Checkbox impactDeriveTBox;//case à cocher Oui
+   private Checkbox impactDeriveFBox;//case à cocher Non
 
 	// Groupes
 	private Group groupPatients;
@@ -298,7 +300,8 @@ public class FicheRechercheAvancee extends AbstractFicheRechercheAvancee {
 		objMaladieComponents = new Component[] {this.libelleMaladieBox, this.codeMaladieBox, this.dateDebutMaladie1Box,
 				this.dateDebutMaladie2Box, this.dateDiagnosticMaladie1Box, this.dateDiagnosticMaladie2Box, this.diagBox, this.medecinsMaPatBox};
 
-		objPrelevementComponents = new Component[] {this.ndaPatientBox, this.codePrelevementBox, this.natutePrelevementBox, this.protocolesBox,
+		objPrelevementComponents = new Component[] {this.ndaPatientBox, this.codePrelevementBox, this.natutePrelevementBox, this.protocolesBox, 
+		      this.issuSoinPrelevementBoolBox, // TK-909
 				this.codeLaboPrelevementBox, this.datePrelevement1Box, this.datePrelevement2Box, this.statutJuridiqueBox, this.diagCompBox,
 				this.etablissementPreleveurBox, this.servicePreleveurBox, this.nbEchantillonBox, this.agePrlvtBox, this.risquesBox,
 				this.conformeBoolBox, this.nonConformitesArriveeBox, this.etablissementLaboBox, this.serviceLaboBox, this.operateurLaboBox};

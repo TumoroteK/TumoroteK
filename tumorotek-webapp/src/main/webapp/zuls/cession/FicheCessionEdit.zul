@@ -194,7 +194,9 @@
 											<div width="18px" height="18px" visible="@{echanCedeEdit.tKObjCessionC}"
 												sclass="conformeCession" tooltiptext="${c:l('tooltip.conforme.cession')}"/>
 											<div width="18px" height="18px" visible="@{echanCedeEdit.tKObjCessionNC}"
-												sclass="nonConformeCession" tooltiptext="@{echanCedeEdit.tKObjCessionNcfs}"/>	
+												sclass="nonConformeCession" tooltiptext="@{echanCedeEdit.tKObjCessionNcfs}"/>
+											<div width="18px" height="18px" visible="@{echanCedeEdit.issuSoin}" 
+												class="fa fa-medkit fa-lg tumo-fa-rouge" tooltiptext="${c:l('Champ.Prelevement.IssuSoin')}" />	
 										</hlayout>
 										<label value="@{echanCedeEdit.echantillonCode}" 
 											id = "codeEchantillonCede"/>
@@ -366,6 +368,8 @@
 											sclass="conformeCession" tooltiptext="${c:l('tooltip.conforme.cession')}"/>
 										<div width="18px" height="18px" visible="@{deriveCedeEdit.tKObjCessionNC}"
 											sclass="nonConformeCession" tooltiptext="@{deriveCedeEdit.tKObjCessionNcfs}"/>
+										<div width="18px" height="18px" visible="@{deriveCedeEdit.issuSoin}" 
+												class="fa fa-medkit fa-lg tumo-fa-rouge" tooltiptext="${c:l('Champ.Prelevement.IssuSoin')}" />	
 									
 									</hlayout>
 									<label id="codeProdDeriveCede" value="@{deriveCedeEdit.prodDeriveCode}"/>

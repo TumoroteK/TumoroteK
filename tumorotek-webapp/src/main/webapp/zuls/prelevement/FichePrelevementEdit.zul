@@ -80,7 +80,16 @@
 								<listcell label="@{naturePrlvt.nature}" />
 							</listitem>
 						</listbox>
-						
+						<!-- Issu du soin -->
+						<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="formLabel" />
+						<hlayout sclass="z-valign-middle">
+							<checkbox id="issuSoinBoxOui"/>
+							<label value="${c:l('general.checkbox.true')}" sclass="formLabel"/>
+							<checkbox id="issuSoinBoxNon"/>
+							<label value="${c:l('general.checkbox.false')}" sclass="formLabel"/>
+						</hlayout>	
+					</row>
+					<row spans="1,3">
 						<!-- Protocoles -->
 						<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="formLabel" />
 						<listbox id="protocolesBox" mold="select" multiple="true" rows="2" width="150px" model="@{fwinPrelevementEdit$composer.protocoles}" >

@@ -35,7 +35,13 @@
  **/
 package fr.aphp.tumorotek.action.utils;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.zkoss.util.resource.Labels;
 import org.zkoss.zul.Div;
@@ -47,6 +53,7 @@ import fr.aphp.tumorotek.model.coeur.patient.Maladie;
 import fr.aphp.tumorotek.model.coeur.patient.Patient;
 import fr.aphp.tumorotek.model.coeur.prelevement.Prelevement;
 import fr.aphp.tumorotek.model.coeur.prelevement.Risque;
+import fr.aphp.tumorotek.model.contexte.Protocole;
 import fr.aphp.tumorotek.model.qualite.NonConformite;
 
 /**
@@ -206,5 +213,15 @@ public final class PrelevementUtils
          nonConf.setParent(icones);
       }
       return icones;
+   }
+
+   //TK-520
+   public static String sortAndConcatenateProtocoles(Set<Protocole> protocoles) {
+      if(protocoles == null) {
+         return "";
+      }
+      List<Protocole> listProtocole = new ArrayList<Protocole>(protocoles);
+      Collections.sort(listProtocole, Comparator.comparing(Protocole::getNom));
+      return listProtocole.stream().map(Protocole::getNom).collect(Collectors.joining(", "));
    }
 }

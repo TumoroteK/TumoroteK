@@ -3,9 +3,11 @@
 -- THESAURUS_TABLE_NOM, THESAURUS_COLONNE_NOM, 
 -- THESAURUS_CLAUSE_WHERE, PARAMETRABLE, CHAMP_LIE_ID, OBLIGATOIRE_TK, OBLIGATOIRE_GATSBI)
 
--- +1 sur le positionnement dans le tableau du consentement pour mettre avant les protocoles comme en standard
+-- NB : concernant le prélèvement, les ordres 4 et 5 ne sont pas attribués avant mise en oeuvre.
+-- Protocole est mis en position 5 et issu du soin (TK-909) sera mis en position 4 => pas d'impact sur l'ordre des champs positionnés après
+-- Par contre, +1 sur le positionnement dans le tableau du consentement pour mettre avant les protocoles comme en standard
 update CHAMP_ENTITE set ORDRE_TABLEAU = 8 where CHAMP_ENTITE_ID = 26; 
-insert into CHAMP_ENTITE values (274, 'Protocoles', 10, 1, 0, null, 2, 1, 267, 'REFERENCEMENT', 4, 7, 
+insert into CHAMP_ENTITE values (274, 'Protocoles', 10, 1, 0, null, 2, 1, 267, 'REFERENCEMENT', 5, 7, 
 'PROTOCOLE', 'nom', 'plateforme_id=?', 1, null, 0, 0);
 insert into CHAMP_ENTITE values (275, 'ComplementDiagnostic', 1, 1, 0, null, 2, 1, null, 'INFO_COMPLEMENTAIRES', 18, null, 
 null, null, null, 1, null, 0, 0);

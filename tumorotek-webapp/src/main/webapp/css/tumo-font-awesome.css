@@ -3,8 +3,9 @@
  */
 @charset "ISO-8859-1";
 /* "surchage" de .fa-lg{font-size:1.33333333em;line-height:.75em;vertical-align:-15%} pour 
- * qu'un icône suivant un texte soit aligné verticalement par rapport à celui-ci
+ * qu'un icï¿½ne suivant un texte soit alignï¿½ verticalement par rapport ï¿½ celui-ci
  * et prise en compte de la couleur  
  */
  .tumo-fa-orange{color:#F3A313;line-height:normal}
  .tumo-fa-blue{color:#003399;line-height:normal}
+ .tumo-fa-rouge{color:#9A0000;line-height:normal}

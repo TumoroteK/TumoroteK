@@ -82,30 +82,42 @@
 							</div>
 							<!-- else -->	
 							<div id="row2PrlvtEchan" class="block-container">
-								<div class="item item-mid" id="codePrelevementDiv"><!-- Code prélèvement -->
-									<custom-attributes champId="23" />
+								<div class="item item-mid" id="codePrelevementDiv"><!-- Code prélèvement : toujours affiché -->
 									<label value="${c:l('ficheEchantillon.prelevement.code')}" sclass="chpLabel formLabel"/>
 									<label id="codePrlvtLabel" 
 										value="@{fwinEchantillonStatic$composer.prelevement.code}"
 										sclass="formValue" />
 								</div>
-								<div class="item item-mid" id="natureDiv"><!-- nature -->
+								<!-- nature : /!\ l'id de la div doit correspondre à celui dans la fiche prélèvement (et déclaré dans
+								 GatsbiController.divItemIds pour que l'affichage soit bien géré -->
+								<div class="item item-mid" id="natureDiv">
 									<custom-attributes champId="24" />
 									<label value="${c:l('Champ.Prelevement.Nature')}" sclass="chpLabel formLabel" />
 									<label id="typePrlvtLabel" 
 										value="@{fwinEchantillonStatic$composer.prelevement.nature.nature}"
 										sclass="formValue" />
 								</div>
-								<div class="item item-mid" id="row3PrlvtEchan"><!-- patient -->
+								<div class="item item-mid" id="patientDiv"><!-- patient toujours affiché -->
 									<label value="${c:l('prelevement.patient')}" sclass="chpLabel formLabel" />
 									<label id="patientLabel" sclass="formValue" />
 								</div>
-								<div class="item item-mid" id="protocolesDiv"><!-- protocoles -->
+								<!-- issu du soin : /!\ l'id de la div doit correspondre à celui dans la fiche prélèvement (et déclaré dans
+								 GatsbiController.divItemIds pour que l'affichage soit bien géré -->
+								<div class="item item-mid" id="issuSoinDiv">
+									<custom-attributes champId="277" />
+									<label value="${c:l('Champ.Prelevement.IssuSoin')}" sclass="chpLabel formLabel" />
+									<label id="issuSoinPrlvtLabel" 
+										value="@{fwinEchantillonStatic$composer.issuSoinFormated}"
+										sclass="formValue" />
+								</div>
+								<!-- protocoles : /!\ l'id de la div doit correspondre à celui dans la fiche prélèvement (et déclaré dans
+								 GatsbiController.divItemIds pour que l'affichage soit bien géré -->
+								<div class="item item-wide" id="protocolesDiv"><!-- protocoles : /!\ l'id de la div doit correspondre à celui dans la fiche prélèvement pour que l'affichage soit bien géré -->
 									<custom-attributes champId="274" />
 									<label value="${c:l('Champ.Prelevement.Protocoles')}" sclass="chpLabel formLabel" />
 									<label id="protocolesPrlvtLabel" 
 										value="@{fwinEchantillonStatic$composer.protocolesFormated}"
-										sclass="formValue" />
+										sclass="formValue" style="white-space: nowrap;" />
 								</div>
 							</div>
 						</div>

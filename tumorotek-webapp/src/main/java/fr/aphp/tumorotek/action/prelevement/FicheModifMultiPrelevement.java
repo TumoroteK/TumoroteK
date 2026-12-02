@@ -44,11 +44,13 @@ import org.zkoss.zk.ui.Path;
 import org.zkoss.zk.ui.event.Event;
 import org.zkoss.zul.Label;
 import org.zkoss.zul.Messagebox;
+import org.zkoss.zul.SimpleConstraint;
 
 import fr.aphp.tumorotek.action.ManagerLocator;
 import fr.aphp.tumorotek.action.controller.AbstractFicheModifMultiController;
 import fr.aphp.tumorotek.action.controller.AbstractObjectTabController;
 import fr.aphp.tumorotek.action.modification.multiple.ConformitePack;
+import fr.aphp.tumorotek.action.modification.multiple.ModificationMultipleListbox;
 import fr.aphp.tumorotek.action.modification.multiple.SimpleChampValue;
 import fr.aphp.tumorotek.manager.context.ProtocoleManager;
 import fr.aphp.tumorotek.model.TKdataObject;
@@ -113,6 +115,9 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
    private Label quantiteLabelChanged;
 
    private Label nonConformeLabelChanged;
+   
+   //TK-909 : 
+   private Label issuSoinLabelChanged;
 
    private List<NonConformite> nonConformitesArrivee = null;
 
@@ -215,6 +220,9 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
       }else if("complementDiagnostic".equals(champ)){
          complDiagLabelChanged.setValue(printValue);
          complDiagLabelChanged.setVisible(!reset);
+      }else if("issuSoin".equals(champ)){ // TK-909
+         issuSoinLabelChanged.setValue(printValue);
+         issuSoinLabelChanged.setVisible(!reset);
       }
    }
 
@@ -303,6 +311,12 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
          current.setProtocoles(getObject().getProtocoles());
          hasAnyChange = true;
       }      
+      
+      //TK-909
+      if(!issuSoinLabelChanged.getValue().equals("")){
+         current.setIssuSoin(getObject().getIssuSoin());
+         hasAnyChange = true;
+      }  
       
       // datePrelevement
       if(!datePrelevementLabelChanged.getValue().equals("")){
@@ -421,6 +435,12 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
          current.setConformeArrivee(getObject().getConformeArrivee());
          hasAnyChange = true;
       }
+      
+      //TK-909
+      if(!issuSoinLabelChanged.getValue().equals("")){
+         current.setIssuSoin(getObject().getIssuSoin());
+         hasAnyChange = true;
+      }  
 
       return hasAnyChange;
 
@@ -481,7 +501,7 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
       bools.add(new Boolean(false));
 
       openModificationMultipleWindow(page, Path.getPath(self), "onGetChangeOnChamp", "Listbox", getObjsToEdit(),
-         "general.sterile", "sterile", bools, "bool", null, null, false, null, false);
+         "general.sterile", "sterile", bools, ModificationMultipleListbox.CHAMP_THESAURUS_FOR_BOOLEEN, null, null, false, null, false);
    }
 
    public void onClick$risqueMultiLabel(){
@@ -526,6 +546,20 @@ public class FicheModifMultiPrelevement extends AbstractFicheModifMultiControlle
          Messagebox.show(handleExceptionMessage(e), "Error", Messagebox.OK, Messagebox.ERROR);
       }
    }
+   
+   //TK-909
+   public void onClick$issuSoinMultiLabel(){
+
+      final List<Object> bools = new ArrayList<>();
+      bools.add(new Boolean(true));
+      bools.add(new Boolean(false));
+
+      openModificationMultipleWindow(page, Path.getPath(self), "onGetChangeOnChamp", "Listbox", getObjsToEdit(),
+         "Champ.Prelevement.IssuSoin", "issuSoin", bools, ModificationMultipleListbox.CHAMP_THESAURUS_FOR_BOOLEEN,
+         null, muteAnyRequiredConstraint(new SimpleConstraint(SimpleConstraint.NO_NEGATIVE), 277), false, false,
+         switchAnyRequiredFlag(false, 277));
+   }
+   
    
    public void onClick$serviceMultiLabel(){
 
