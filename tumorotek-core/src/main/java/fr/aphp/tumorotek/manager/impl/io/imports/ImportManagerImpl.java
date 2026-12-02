@@ -1762,7 +1762,7 @@ public class ImportManagerImpl implements ImportManager
                            prlvt.getPrelevementType(), prlvt.getConditType(), prlvt.getConditMilieu(), prlvt.getTransporteur(),
                            prlvt.getOperateur(), prlvt.getQuantiteUnite(), null, !toUpdate.isEmpty() ? toUpdate : null,
                            !toDelete.isEmpty() ? toDelete : null, utilisateur, null, true, null, true,
-                           ncfsPrelevement != null ? ncfsPrelevement.get(prlvt) : null);
+                           ncfsPrelevement != null ? ncfsPrelevement.get(prlvt) : null); //Analyse bug TK-317 : création des annotations prel ici (methode saveObjetsRowwManager() appelée dans importFileManager()) !!
                      }
                      imp.setObjetId(prlvt.getPrelevementId());
                      importations.add(imp);
@@ -2141,7 +2141,7 @@ public class ImportManagerImpl implements ImportManager
             }
             // Integer maxEchId = ids.getMaxEchantillonId();
             rs.close();
-            rs = stmt.executeQuery("select max(annotation_valeur_id) from ANNOTATION_VALEUR");
+            rs = stmt.executeQuery("select max(annotation_valeur_id) from ANNOTATION_VALEUR");//Analyse bug TK-317 : récupération du max de ANNOTATION_VALEUR_ID (dans méthode importFileManager())
             if(rs.next()){
                jdbcSuite.setMaxAnnotationValeurId(rs.getInt(1));
             }else{
@@ -2247,7 +2247,7 @@ public class ImportManagerImpl implements ImportManager
             try{
                if(objectsToSave.size() > 0){
 
-                  saveObjectsRowManager(row, objectsToSave, importations, utilisateur, properties, jdbcSuite, derivesBatches);
+                  saveObjectsRowManager(row, objectsToSave, importations, utilisateur, properties, jdbcSuite, derivesBatches);//Analyse bug TK-317 : appel de saveObjectsRowManager() (dans importFileManager())
                }
             }catch(final RuntimeException re){
                
@@ -2260,7 +2260,7 @@ public class ImportManagerImpl implements ImportManager
                errors.add(error);
             }
             if(errors.isEmpty() && jdbcSuite != null && (i % 500 == 0)){
-               jdbcSuite.executeBatches();
+               jdbcSuite.executeBatches(); //Analyse bug TK-317 : création des annotations échantillons ici (methode importFileManager()) !
                jdbcSuite.clearBatches();
             }
          }

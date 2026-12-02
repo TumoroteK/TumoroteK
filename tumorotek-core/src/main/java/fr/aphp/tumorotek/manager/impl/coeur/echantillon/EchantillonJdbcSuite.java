@@ -209,7 +209,7 @@ public class EchantillonJdbcSuite
          pstmtCd.executeBatch();
       }
       if(pstmtAnno != null){
-         pstmtAnno.executeBatch();
+         pstmtAnno.executeBatch();//Analyse bug TK-317 : création des annotations de l'échantillon ici 
       }
       if(pstmtNc != null){
          pstmtNc.executeBatch();
