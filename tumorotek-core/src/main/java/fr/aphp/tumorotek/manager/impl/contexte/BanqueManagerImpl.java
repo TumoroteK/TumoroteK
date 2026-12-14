@@ -1035,6 +1035,8 @@ public class BanqueManagerImpl implements BanqueManager
       }
    }
 
+   // (si TK-921 mise en oeuvre (déplacement collection Gatsbi), impact ici : nouvelle ergonomie + nouvelle règle de gestion
+   // pour vérifier que les patients des prélèvements à déplacer n'ont pas un identifiant qui existe déjà dans la collection cible !)
    @Override
    public List<Banque> findBanqueForSwitchManager(final Prelevement p, final Utilisateur u){
 

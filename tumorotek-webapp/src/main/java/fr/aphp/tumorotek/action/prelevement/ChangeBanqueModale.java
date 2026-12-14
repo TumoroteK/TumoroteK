@@ -199,6 +199,7 @@ public class ChangeBanqueModale extends GenericForwardComposer<Component>
    }
 
    public void onClick$validate(){
+      //TK-921 : il faudrait faire les contrôles ici : conteneur OK + pour Gatsbi : contextes compatibles et identifiant patient sans risque de doublon !
       Clients.showBusy(Labels.getLabel("fichePrelevement.switchBanque.encours"));
       Events.echoEvent("onLaterUpdate", self, null);
    }
